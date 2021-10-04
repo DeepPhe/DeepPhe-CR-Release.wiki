@@ -1,3 +1,5 @@
+TODO : List latest heading types.
+
 
 ## Why Section Headings are Important
 

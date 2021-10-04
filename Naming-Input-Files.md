@@ -1,3 +1,5 @@
+TODO : dphe-cr does NOT process files.  Doc Type is not really a thing in the REST call.
+
 DeepPhe can only process plain text files.  It does not handle files with embedded note text, markup tags or binary formats (word, pdf).
 
 ### DeepPhe input file names

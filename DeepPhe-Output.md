@@ -1,3 +1,6 @@
+TODO : Almost none of this is correct 
+
+
 ## Overwriting
 NOTE: Subsequent runs of the system will overwrite the output of a previous run unless you change the Output Directory.
 
@@ -7,6 +10,9 @@ By default, the system outputs data in four manners
 * bar-delimited files
 * HTML files
 * Run Log
+* JSON files
+* JSON REST call returns\*
+
 
 The subdirectory names can be changed by modifying the piper file used to run the system.
 

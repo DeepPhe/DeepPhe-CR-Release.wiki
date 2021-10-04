@@ -1,3 +1,5 @@
+TODO : Update this, special concerns are output in bsv control, column headers, existing eval calls, understanding output
+
 
 Included with the source for the DeepPhe system is a tool that was used to evaluate the output of the system compared to manually-curated expected results. This tool is a Java class named PhenotypeEval. 
 
