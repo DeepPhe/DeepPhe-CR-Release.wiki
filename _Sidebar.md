@@ -13,7 +13,7 @@ Open the Pages section (above) to view all pages by title.
 
 **[Quick Start](NotYet)**  
 1\. **[Prepare](NotYet)** your documents.   
-2\. **[Start](QNotYet)** the DeepPhe-CR system.   
+2\. **[Start](NotYet)** the DeepPhe-CR system.   
 3\. **[Submit](NotYet)** your documents.   
 4\. **[Inspect](DeepPhe-Output)** the output.  
 
@@ -26,6 +26,7 @@ Open the Pages section (above) to view all pages by title.
 &nbsp;&nbsp; [**Pipeline Details**](NotYet)   
 
 **[Licensing](../blob/master/README.md#licensing)**  
+[**Funding**](Funding)   
 **[Contact / Help](Contact---Help)**
 
 
