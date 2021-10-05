@@ -1,18 +1,31 @@
 Open the Pages section (above) to view all pages by title.
 
-[**Introduction**](Introduction)  
-[**Wiki Conventions**](Wiki-Style)  
-**[Quick Start](Quick-Start)**  
-1\. **[Prepare](Naming-Input-Files)** your documents   
-2\. **[Run](Quick-Start)** the DeepPhe-CR system  
-3\. **[Inspect](DeepPhe-Output)** the output files  
-4\. **[View](../../DeepPhe-Viz/blob/master/README.md)** results: DeepPhe-Viz    
+
+[**Introduction**](Introduction)
+
+[**Wiki Conventions**](Wiki-Style)
+
+[**System Requirements**](NotYet)
+
+**[Installation](NotYet)**  
+&nbsp;&nbsp; [**Windows**](NotYet)  
+&nbsp;&nbsp; [**Mac\/Linux**](NotYet)
+
+**[Quick Start](NotYet)**  
+1\. **[Prepare](NotYet)** your documents   
+2\. **[Start](QNotYet)** the DeepPhe-CR system   
+3\. **[Submit](NotYet)** your documents   
+4\. **[Inspect](DeepPhe-Output)** the output  
+
+**[General Information](NotYet)**
 
 **[Advanced Topics](Advanced-Topics)**  
+[**Filename Conventions**](Naming-Input-Files)
+
 **[Licensing](../blob/master/README.md#licensing)**  
 **[Contact / Help](Contact---Help)**
 
 
-**[General Information](NotYet)**
+
 
 
