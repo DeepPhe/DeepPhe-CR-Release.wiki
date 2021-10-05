@@ -1,6 +1,7 @@
 Open the Pages section (above) to view all pages by title.
 
-[**Introduction** (README)](../blob/master/README.md)  
+[**Introduction**](Introduction)  
+[**Wiki Conventions**](Wiki-Style)  
 **[Quick Start](Quick-Start)**  
 1\. **[Prepare](Naming-Input-Files)** your documents   
 2\. **[Run](Quick-Start)** the DeepPhe-CR system  
