@@ -1,5 +1,5 @@
 
-# DeepPhe-CR
+# Cancer Deep Phenotype Extraction for the Cancer Registry (DeepPhe-CR)
 ## Getting started
 We suggest you start with the [introduction](Introduction) to the DeepPhe-CR system.
 
