@@ -1,5 +1,3 @@
-TODO : detail subdirectory specification of subdirectories for other filewriters.
-TODO : there should be visible examples (screenshots, etc) for all instructions.
 
 ## Running DeepPhe
 

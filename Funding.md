@@ -1,6 +1,6 @@
 ## Funding
 
-A collaboration with the [National Cancer Institute](https://www.cancer.gov)   
-[Surveillance, Epidemiology, and End Results \(SEER\) program](https://seer.cancer.gov)   
+Supported by the [National Cancer Institute](https://www.cancer.gov)   
+[Information Technology for Cancer Research \(ITCR\) initiative](https://itcr.cancer.gov)   
 
-Grant #UH3CA243120
+Grant #U24CA248010
