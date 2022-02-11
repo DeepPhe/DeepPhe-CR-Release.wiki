@@ -1,9 +1,9 @@
 
-# Cancer Deep Phenotype Extraction, Translational Mediciine (DeepPhe-XN) 
+# DeepPhe-CR
 ## Getting started
-We suggest you start with the [introduction](Introduction) to the DeepPhe-XN system.
+We suggest you start with the [introduction](Introduction) to the DeepPhe-CR system.
 
-## Installing DeepPhe-XN
+## Installing DeepPhe-CR
 If you are ready to move on, you can start looking into the [Mac/Linux Installation](Mac-Linux-Installation-Instructions) or [Windows Installation](Windows-Installation-Instructions) depending on the system you're running.
 
 ## After Installation
