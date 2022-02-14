@@ -11,7 +11,7 @@ This tutorial will take you through the following steps:
 5. Viewing the results in the DeepPhe Visualizer
 -->
 
-### Step 1: Build `dphe-stream-nginx` and `dphe-stream` images
+## Step 1: Build `dphe-stream-nginx` and `dphe-stream` images
 
 The first step after downloading, is to navigate to the downloaded folder in your terminal
 where you can find the `docker-compose.yml`: \
@@ -21,7 +21,7 @@ run this command in your terminal.
 docker-compose build --no-cache
 ````
 
-### Step 2: 
+## Step 2: 
 This command spins up all the services (in the background as detached mode and leaves them running) defined in the `docker-compose.yml` and aggregates the output of each container. 
 
 Note: Make sure the port `8080` and `8181` are not already allocated, otherwise the containers would fail to start.
@@ -29,11 +29,11 @@ Note: Make sure the port `8080` and `8181` are not already allocated, otherwise 
 docker-compose up -d
 ````
 
-### Step 3: Download Postman
+## Step 3: Download Postman
 You can find the latest version of Postman for Mac [here](https://www.postman.com/downloads/)
 
 
-## Interact with the DeepPhe REST API
+## Step 4: Interact with the DeepPhe REST API
 
 You will have the following API base URL for the REST API container:
 
