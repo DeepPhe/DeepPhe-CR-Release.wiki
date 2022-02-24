@@ -1,5 +1,6 @@
-Before beginning this tutorial, please install DeepPhe for [Windows](Windows-Installation-Instructions).
+Before beginning this tutorial, please install DeepPhe-CR for [Mac-Linux](Mac-Linux-Installation-Instructions).
 
+<!---
 # Overview
 
 This tutorial will take you through the following steps:
@@ -8,72 +9,92 @@ This tutorial will take you through the following steps:
 3. Configuring the DeepPhe GUI to process the provided example fictitious patient reports
 4. Processing the fictitious patient reports and saving the results to the DeepPhe Database, and to various output files
 5. Viewing the results in the DeepPhe Visualizer
+-->
 
-## Starting the DeepPhe Database
+## Step 1: Build `dphe-stream-nginx` and `dphe-stream` images
 
-The first thing we will need to do is start the DeepPhe database so the DeepPhe GUI has a place to store results, and those results can be viewed in the DeepPhe Visualizer.
+The first step after downloading, is to navigate to the downloaded folder in your terminal
+where you can find the `docker-compose.yml`: \
+run this command in your terminal.
 
-DeepPhe uses a Neo4j Database to store results.  To start the DeepPhe database, go to your DeepPhe installation directory ("DeepPhe" in your Applications folder by default), and click the start-neo4j.command.  
+````
+docker-compose build --no-cache
+````
 
-<img src="images/Windows_Quickstart/win_quick_step1.png" width="500"/>
+## Step 2: 
+This command spins up all the services (in the background as detached mode and leaves them running) defined in the `docker-compose.yml` and aggregates the output of each container. 
 
-Once the DeepPhe Database is running you will see a terminal that looks as follows.
+Note: Make sure the port `8080` and `8181` are not already allocated, otherwise the containers would fail to start.
+````
+docker-compose up -d
+````
 
-<img src="images/Windows_Quickstart/win_quick_step_2.png" width="500"/>
-
-Those familiar with databases can monitor this window for debug messages written by DeepPhe.  Most users can happily ignore this window, but it *must* remain open while using DeepPhe or the DeepPhe-Visualizer.
-
-## Starting the DeepPhe GUI
-
-Now that the database is running, we are ready to start the DeepPhe GUI.  
-
-Open your Start Menu and click on the DeepPheGUI shortcut. 
-
-<img src="images/Windows_Quickstart/win_quick_start_GUI.png" width="500"/>
-
-## Configuring the DeepPhe GUI 
-
-Welcome to the DeepPhe GUI
-
-<img src="images/Preparing_input_files/Config_Params.png" width="1000"/>
-
-Before we run, we first need to configure the GUI to process the example patient reports.  Set the parameters as follows:
-
-* <code>InputDirectory:</code> /Users/yourHomeDirectory/DeepPheDocs
-* <code>OutputDirectory:</code> /Users/yourHomeDirectory/DeepPheDocsOutput (directory must exist on filesystem)
-* <code>StartNeo4j:</code> (leave blank)
-* <code>StopNeo4j:</code> (leave blank)
-* <code>Neo4jUri:</code> bolt://127.0.0.1:7687
-* <code>Neo4jUser:</code> neo4j
-* <code>Neo4jPass:</code> neo4jpass
-
-## Process Patient Reports
-
-We are all set and ready to run.  To run DeepPhe, click the green button at the top of the screen that looks like a person on a run.
-
-DeepPhe will run and display a "COMPLETE" message when it's finished.
-
-<img src="images/Windows_Quickstart/win_quick_finished.png" width="1000"/>
-
-Depending on the version of DeepPhe you are running, DeepPhe will either close automatically or ask you to press a button to close DeepPhe.  If the DeepPhe software didn't close automatically, you can close it now.
-
-## View Results in the DeepPhe Visualizer
-
-With the patient reports processed by DeepPhe, we can now view the results written to the database in the DeepPhe Visualizer.
+## Step 3: Download Postman
+You can find the latest version of Postman for Mac [here](https://www.postman.com/downloads/)
 
 
-Open your start menu and then click the Start Visualizer shortcut:
+## Step 4: Interact with the DeepPhe REST API
 
-<img src="images/Windows_Quickstart/win_quick_start_viz.png" width="500"/>
+You will have the following API base URL for the REST API container:
 
-This script will start Node.js, install some required packages...
+- `dphe-stream`: `http://localhost:8080/deepphe`
 
-<img src="images/Windows_Quickstart/win_quick_terminal_view_viz.png" width="500"/>
+Please remember that you'll need to send over the auth token (specified prior the docker build) in the `Authorization` header for each HTTP request:
 
-The DeepPhe Visualizer will automatically open in a browser window.
+````
+Authorization: Bearer <token>
+````
 
-<img src="images/Windows_Quickstart/win_quick_viz_complete.png" width="1000"/>
+Note, if desired, replace the `<token>` with your custom token value, the default is `AbCdEf123456`. And if the auth token is missing from request or an invalid token being used, you'll get the HTTP 401 Unauthorized response.
 
-## View Text File Output
+### Submit a document, do not cache information
 
-Coming soon.
+| REST API          | Value                                                                  |
+|-------------------|------------------------------------------------------------------------|
+| HTTP method       | GET                                                                    |
+| Resource pattern  | `http://localhost:8080/deepphe/summarizeDoc/doc/<docId>`               |
+| HTTP Headers      | `Content-Type: text/plain` <br /> `Authorization: Bearer <token>`      |
+| HTTP request body | Text content of document                                               |
+| Response          | JSON object of resuting data                                           |
+
+### Submit a document, cache information for patient summary
+
+The patient ID is not used in document processing but is required for future patient summarization.
+
+| REST API          | Value                                                                               |
+|-------------------|-------------------------------------------------------------------------------------|
+| HTTP method       | PUT                                                                                 |
+| Resource pattern  | `http://localhost:8080/deepphe/summarizePatientDoc/patient/<patientId>/doc/<docId>` |
+| HTTP Headers      | `Content-Type: text/plain` <br /> `Authorization: Bearer <token>`                   |
+| HTTP request body | Text content of document                                                            |
+| Response          | JSON object of simple message                                                       |
+
+You can also queue up the process by using the following call:
+
+| REST API          | Value                                                                           |
+|-------------------|---------------------------------------------------------------------------------|
+| HTTP method       | PUT                                                                             |
+| Resource pattern  | `http://localhost:8080/deepphe/queuePatientDoc/patient/<patientId>/doc/<docId>` |
+| HTTP headers      | `Content-Type: text/plain` <br /> `Authorization: Bearer <token>`               |
+| HTTP request body | Text content of document                                                        |
+| Response          | JSON object of simple message                                                   |
+
+For this call, you will just get back a simple JSON message since the text processing is queued up, for example:
+
+```
+{'name': 'Document Queued', 'value': 'Added patientX patientX_doc1_RAD.txt to the Text Processing Queue.'}
+```
+
+Note: The document information cache is automatically cleaned every 15 minutes, removing any document information that has not been accessed within the last 60 minutes.
+
+### Summarize a patient
+
+A patient summary can only be created using document information that was cached. This call doesn't require a request body.
+
+| REST API          | Value                                                                  |
+|-------------------|------------------------------------------------------------------------|
+| HTTP method       | GET                                                                    |
+| Resource pattern  | `http://localhost:8080/deepphe/summarizePatient/patient/<patientId>`   |
+| HTTP headers      | `Authorization: Bearer <token>`                                        |
+| HTTP request body | Text content of document                                               |
+| Response          | JSON object of simple message                                          |
