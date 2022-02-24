@@ -30,7 +30,7 @@ docker-compose up -d
 ````
 
 ## Step 3: Download Postman
-You can find the latest version of Postman for Windows [here](https://www.postman.com/downloads/)
+You can find the latest version of Postman for Windows [here](https://dl.pstmn.io/download/latest/win64)
 
 
 ## Step 4: Interact with the DeepPhe REST API
