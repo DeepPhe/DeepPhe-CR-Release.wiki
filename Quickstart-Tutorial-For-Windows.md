@@ -1,4 +1,4 @@
-Before beginning this tutorial, please install DeepPhe-CR for [Windows](Windows-Installation-Instructions).
+Before beginning this tutorial, please install DeepPhe-CR for [Windows](Windows-Installation-Instructions) and Docker for [Windows](https://docs.docker.com/desktop/install/windows-install/)
 
 <!---
 # Overview
