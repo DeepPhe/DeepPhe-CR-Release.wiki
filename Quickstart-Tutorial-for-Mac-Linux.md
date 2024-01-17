@@ -1,4 +1,4 @@
-Before beginning this tutorial, please install DeepPhe-CR for [Mac-Linux](Mac-Linux-Installation-Instructions).
+Before beginning this tutorial, please install DeepPhe-CR for [Mac-Linux](Mac-Linux-Installation-Instructions) and Docker for [Mac](https://docs.docker.com/desktop/install/mac-install/) or [Linux](https://docs.docker.com/desktop/install/linux-install/).
 
 <!---
 # Overview
